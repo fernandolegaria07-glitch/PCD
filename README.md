@@ -20,6 +20,12 @@
 
 > **SEMILLA: 55**
 
+### Equipo de 4:
+- Anzures Toriz Valeria Maylin
+- Hernández Carrillo Hugo 
+- Legaria Mendoza Fernando 
+- Santos Quiñones Nadia Lizbeth
+
 ## Confusio alguna vez dijo: Todos tenemos dos vidas y la segunda empieza cuando te das cuenta de que solo tienes una
 
 Desarrollo de habilidades para la administración y procesamineto de datos con python
