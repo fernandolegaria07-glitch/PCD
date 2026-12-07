@@ -63,6 +63,15 @@ TEMA: Reportes de Transito
 - **Implementación (`practica3/src/analisis_numpy.py`):** Localización de columnas por nombre y filtrado de valores inválidos mediante máscaras booleanas (`~np.isnan`) conservando negativos; clase `Numerica` para calcular los 8 estadísticos descriptivos (`n_valores_validos`, `media`, `desviacion_estandar` poblacional, `minimo`, `maximo`, `mediana`, `percentil_25` y `percentil_75`) y detectar outliers con el criterio de ±3 desviaciones estándar; y benchmarking con `time.perf_counter()` comprobando equivalencia numérica mediante `math.isclose`.
 - **Resultado (`practica3/resultados/analisis_numpy.json`):** Archivo JSON con el resumen estadístico de ambas columnas, el detalle de outliers (`644` en `duracion_incidente_min` y `948` en `vehiculos_afectados`) y los resultados del benchmark entre Python puro y NumPy.
 
+### Práctica 4 — Exploración y validación con pandas + regex
+- **Objetivo:** Diagnosticar la calidad del dataset completo (`reportes_transito-ruido_100000.csv`, `103,000` filas y `9` columnas) usando pandas y expresiones regulares con el accessor `.str`, sin modificar los datos originales.
+- **Implementación (`practica4/src/exploracion_pandas.py`):** Lectura con `pd.read_csv(..., sep="|")`, conteo de dimensiones, valores faltantes (`32,952` celdas vacías en total) y duplicados (`3,000` filas duplicadas exactas, `2.91%`); agrupación de `duracion_incidente_min` por `zona` sin normalizar (`28` variantes por diferencias de mayúsculas, minúsculas y espacios); validación con `.str.match()` sobre valores no nulos para `email` (`^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$`) y `telefono` (`^\d{2}-\d{4}-\d{4}$`); y comparación automática del promedio de `duracion_incidente_min` contra `practica2/resultados/analisis_python.json`.
+- **Hallazgos del diagnóstico:**
+  - **Tamaño del grupo con promedio más alto:** La categoría con mayor promedio es `centro` (`78.89`), pero corresponde a un grupo pequeño de **`291` filas** (`280` valores no nulos de `duracion_incidente_min`), mientras que la variante principal `Centro` agrupa `13,275` filas (promedio `65.28`). El grupo con menor promedio es `zona residencial` (`47.96`, con `262` filas).
+  - **Duplicados completos vs. `id` duplicados:** Tanto `df.duplicated().sum()` como `df["id"].duplicated().sum()` arrojan exactamente `3,000`, por lo que todas las repeticiones de `id` corresponden a filas idénticas en las 9 columnas (no hay conflictos de `id` con datos distintos).
+  - **Validación regex y comparación con P2:** Se detectaron `7,914` correos inválidos (`8.0%` de `98,886` no nulos) y `9,890` teléfonos fuera del formato oficial (`10.0%` de `98,861` no nulos). El promedio de `duracion_incidente_min` con pandas (`63.73`) coincide exactamente con el de la Práctica 2 (`diferencia: 0.0`).
+- **Resultado (`practica4/resultados/exploracion.json`):** Archivo JSON con el diagnóstico completo de calidad de datos, promedios por categoría, validación de correo y teléfono con ejemplos reales del dataset y comparación con la Práctica 2.
+
 ---
 
 ## Observaciones del profesor
