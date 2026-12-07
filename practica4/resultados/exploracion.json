@@ -1,0 +1,102 @@
+{
+  "archivo": "reportes_transito-ruido_100000.csv",
+  "pareja": "Hugo Hernández - Fernando Legaria",
+  "seed": 55,
+  "dimensiones": {
+    "filas": 103000,
+    "columnas": 9
+  },
+  "valores_faltantes": {
+    "total": 32952,
+    "por_columna": {
+      "timestamp": 4100,
+      "zona": 4126,
+      "descripcion_incidente": 4118,
+      "id": 0,
+      "telefono": 4139,
+      "duracion_incidente_min": 4123,
+      "direccion": 4108,
+      "vehiculos_afectados": 4124,
+      "email": 4114
+    }
+  },
+  "duplicados": {
+    "n_filas_duplicadas": 3000,
+    "porcentaje": 2.91
+  },
+  "agrupacion_por_categoria": {
+    "columna": "zona",
+    "promedio_numerica_1_por_categoria": {
+      "  Autopista  ": 71.05,
+      "  Centro  ": 52.38,
+      "  Periferico  ": 58.63,
+      "  Zona Industrial  ": 51.75,
+      "  Zona Norte  ": 63.31,
+      "  Zona Residencial  ": 51.18,
+      "  Zona Sur  ": 66.71,
+      "AUTOPISTA": 54.6,
+      "Autopista": 63.65,
+      "CENTRO": 57.83,
+      "Centro": 65.28,
+      "PERIFERICO": 52.68,
+      "Periferico": 61.84,
+      "ZONA INDUSTRIAL": 54.37,
+      "ZONA NORTE": 61.5,
+      "ZONA RESIDENCIAL": 61.11,
+      "ZONA SUR": 49.51,
+      "Zona Industrial": 62.82,
+      "Zona Norte": 63.92,
+      "Zona Residencial": 65.52,
+      "Zona Sur": 64.03,
+      "autopista": 61.2,
+      "centro": 78.89,
+      "periferico": 63.09,
+      "zona industrial": 51.6,
+      "zona norte": 60.49,
+      "zona residencial": 47.96,
+      "zona sur": 53.87
+    },
+    "categoria_promedio_mas_alto": {
+      "valor": "centro",
+      "promedio": 78.89
+    },
+    "categoria_promedio_mas_bajo": {
+      "valor": "zona residencial",
+      "promedio": 47.96
+    }
+  },
+  "validacion_email": {
+    "patron_usado": "^[^@\\s]+@[^@\\s]+\\.[a-zA-Z]{2,}$",
+    "total_no_nulos": 98886,
+    "validos": 90972,
+    "invalidos": 7914,
+    "porcentaje_invalidos": 8.0,
+    "ejemplos_invalidos": [
+      "luis.martinez82hotmail.com",
+      "laura_flores28@",
+      "javiergarcia55 @ outlook.com",
+      "luis.hernandez61 @ yahoo.com",
+      "paula_gonzalez20hotmail.com"
+    ]
+  },
+  "validacion_telefono": {
+    "patron_usado": "^\\d{2}-\\d{4}-\\d{4}$",
+    "total_no_nulos": 98861,
+    "validos": 88971,
+    "invalidos": 9890,
+    "porcentaje_invalidos": 10.0,
+    "ejemplos_invalidos": [
+      "(62) 5403-8047",
+      "+52 57-1655-8666",
+      "81 5988 1150",
+      "71-5640-5",
+      "+52 94-2664-9176"
+    ]
+  },
+  "comparacion_con_p2": {
+    "promedio_numerica_1_p2_python": 63.73,
+    "promedio_numerica_1_p4_pandas": 63.73,
+    "diferencia": 0.0,
+    "nota": "Coinciden exactamente (diferencia de 0.0) porque tanto la Practica 2 en Python puro como la Practica 4 con pandas procesan el mismo dataset completo reportes_transito-ruido_100000.csv conservando los valores negativos validos y descartando unicamente las celdas vacias; pandas obtiene el mismo resultado con mucho menos codigo."
+  }
+}
