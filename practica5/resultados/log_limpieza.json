@@ -1,0 +1,87 @@
+{
+  "archivo_entrada": "reportes_transito-ruido_100000.csv",
+  "archivo_salida": "reportes_transito-limpio.csv",
+  "pareja": "Hugo Hernández - Fernando Legaria",
+  "seed": 55,
+  "filas_entrada": 103000,
+  "filas_salida": 93052,
+  "duplicados": {
+    "n_eliminados": 3000
+  },
+  "valores_faltantes": {
+    "estrategia": "eliminar las filas con mas de 3 columnas vacias, imputar la mediana en duracion_incidente_min y vehiculos_afectados y la moda en zona",
+    "filas_eliminadas_por_nulos": 23,
+    "valores_imputados_numerica_1": 3863,
+    "valores_imputados_numerica_2": 3836,
+    "valores_imputados_categorica": 3701
+  },
+  "formatos_fecha": {
+    "n_fechas_corregidas": 9630,
+    "formato_destino": "YYYY-MM-DD HH:MM:SS",
+    "formatos_encontrados": [
+      "DD/MM/YYYY HH:MM",
+      "MM-DD-YYYY",
+      "DD de mes de YYYY",
+      "YYYYMMDD",
+      "DD-MM-YY HH:MM:SS"
+    ],
+    "n_fechas_sin_convertir": 0
+  },
+  "formatos_telefono": {
+    "n_telefonos_corregidos": 9614,
+    "formato_destino": "XX-XXXX-XXXX",
+    "formatos_encontrados": [
+      "solo digitos",
+      "con espacios",
+      "+52 prefijo",
+      "(XX) XXXX-XXXX",
+      "truncado"
+    ],
+    "n_telefonos_truncados_vaciados": 1879
+  },
+  "emails": {
+    "n_emails_invalidos_marcados": 7666,
+    "columna_agregada": "email_valido"
+  },
+  "categorica": {
+    "columna": "zona",
+    "n_valores_estandarizados": 5769,
+    "problemas_corregidos": [
+      "MAYUSCULAS",
+      "minusculas",
+      "espacios extra"
+    ]
+  },
+  "outliers": {
+    "estrategia": "eliminar valores fuera de +-3 desviaciones estandar despues de corregir puntos decimales",
+    "numerica_1": {
+      "columna": "duracion_incidente_min",
+      "n_puntos_decimales_corregidos": 117,
+      "n_outliers_eliminados": 4220
+    },
+    "numerica_2": {
+      "columna": "vehiculos_afectados",
+      "n_puntos_decimales_corregidos": 189,
+      "n_outliers_eliminados": 2705
+    }
+  },
+  "agrupacion_datos_limpios": {
+    "promedio_numerica_1_por_categoria": {
+      "Autopista": 43.01,
+      "Centro": 41.97,
+      "Periferico": 42.38,
+      "Zona Industrial": 42.2,
+      "Zona Norte": 42.87,
+      "Zona Residencial": 42.53,
+      "Zona Sur": 42.72
+    },
+    "categoria_promedio_mas_alto": {
+      "valor": "Autopista",
+      "promedio": 43.01
+    },
+    "categoria_promedio_mas_bajo": {
+      "valor": "Centro",
+      "promedio": 41.97
+    }
+  }
+}
