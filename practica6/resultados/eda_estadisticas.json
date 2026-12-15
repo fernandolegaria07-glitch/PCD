@@ -1,0 +1,116 @@
+{
+  "archivo": "reportes_transito-limpio.csv",
+  "pareja": "Hugo Hernández - Fernando Legaria",
+  "seed": 55,
+  "n_filas": 93052,
+  "estadisticas_numerica_1": {
+    "columna": "duracion_incidente_min",
+    "media": 42.52,
+    "desviacion_estandar": 42.77,
+    "minimo": -210.0,
+    "percentil_25": 30.0,
+    "mediana": 36.0,
+    "percentil_75": 44.0,
+    "maximo": 336.0,
+    "sesgo": 4.87
+  },
+  "estadisticas_numerica_2": {
+    "columna": "vehiculos_afectados",
+    "media": 2.6,
+    "desviacion_estandar": 2.87,
+    "minimo": -10.0,
+    "percentil_25": 1.0,
+    "mediana": 2.0,
+    "percentil_75": 3.0,
+    "maximo": 20.0,
+    "sesgo": 4.04
+  },
+  "outliers_iqr": {
+    "numerica_1": {
+      "Q1": 30.0,
+      "Q3": 44.0,
+      "IQR": 14.0,
+      "limite_inferior": 9.0,
+      "limite_superior": 65.0,
+      "n_outliers": 4567,
+      "porcentaje": 4.91
+    },
+    "numerica_2": {
+      "Q1": 1.0,
+      "Q3": 3.0,
+      "IQR": 2.0,
+      "limite_inferior": -2.0,
+      "limite_superior": 6.0,
+      "n_outliers": 4595,
+      "porcentaje": 4.94
+    }
+  },
+  "correlacion": {
+    "columnas": [
+      "duracion_incidente_min",
+      "vehiculos_afectados"
+    ],
+    "coeficiente_pearson": 0.01,
+    "interpretacion": "debil positiva"
+  },
+  "tendencia_temporal": {
+    "promedio_por_mes": {
+      "1": 42.56,
+      "2": 42.09,
+      "3": 42.86,
+      "4": 43.08,
+      "5": 41.95,
+      "6": 42.3,
+      "7": 42.27,
+      "8": 42.86,
+      "9": 42.74,
+      "10": 42.3,
+      "11": 42.45,
+      "12": 42.25
+    },
+    "mes_pico": 4,
+    "promedio_por_dia_semana": {
+      "lunes": 43.97,
+      "martes": 43.61,
+      "miercoles": 43.81,
+      "jueves": 43.43,
+      "viernes": 43.78,
+      "sabado": 39.83,
+      "domingo": 39.14
+    },
+    "dia_pico": "lunes",
+    "promedio_por_hora": {
+      "0": 41.91,
+      "1": 40.03,
+      "2": 40.57,
+      "3": 43.03,
+      "4": 40.68,
+      "5": 40.74,
+      "6": 42.32,
+      "7": 45.06,
+      "8": 45.02,
+      "9": 44.61,
+      "10": 42.48,
+      "11": 42.84,
+      "12": 41.37,
+      "13": 40.42,
+      "14": 40.35,
+      "15": 40.9,
+      "16": 42.03,
+      "17": 46.2,
+      "18": 47.54,
+      "19": 45.92,
+      "20": 42.82,
+      "21": 42.23,
+      "22": 41.13,
+      "23": 40.85
+    },
+    "hora_pico": 18
+  },
+  "variables_derivadas": {
+    "hora_extraida_de": "timestamp",
+    "dia_semana_extraido_de": "timestamp",
+    "mes_extraido_de": "timestamp",
+    "longitud_texto_de": "descripcion_incidente"
+  }
+}
